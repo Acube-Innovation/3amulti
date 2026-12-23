@@ -12,6 +12,9 @@ def after_install():
 
 
 def after_migrate():
+	# Catches sites where the app was installed before this hook existed (setup never ran).
+	if not frappe.db.exists("Custom Field", "Item-custom_item_code_series"):
+		configure.run()
 	load_sample_data_if_enabled()
 
 
