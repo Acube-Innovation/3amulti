@@ -63,6 +63,7 @@ SALESMAN_PERMS = {
 
 def run():
 	setup_wizard()
+	fiscal_year()
 	stock_settings()
 	warehouses()
 	company_defaults()
@@ -123,6 +124,25 @@ def ensure_company():
 				"default_currency": "SAR",
 				"create_chart_of_accounts_based_on": "Standard Template",
 				"chart_of_accounts": "Standard",
+			}
+		).insert()
+
+
+def fiscal_year():
+	"""Calendar-year FY for 3A if none covers it (e.g. the wizard was run for another company)."""
+	from erpnext.accounts.utils import FiscalYearError, get_fiscal_year
+
+	year = frappe.utils.getdate().year
+	try:
+		get_fiscal_year(f"{year}-01-01", company=COMPANY)
+	except FiscalYearError:
+		frappe.get_doc(
+			{
+				"doctype": "Fiscal Year",
+				"year": f"{year} ({ABBR})",
+				"year_start_date": f"{year}-01-01",
+				"year_end_date": f"{year}-12-31",
+				"companies": [{"company": COMPANY}],
 			}
 		).insert()
 

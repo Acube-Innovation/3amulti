@@ -6,6 +6,7 @@ bench --site <site> execute a3_3a_trading.setup.demo.run
 import frappe
 from frappe.utils import add_days, getdate, nowdate
 
+from a3_3a_trading.setup import configure
 from a3_3a_trading.setup.configure import ABBR, COMPANY, SALESMAN
 
 PASSWORD = "Test@1234"
@@ -50,6 +51,7 @@ EXPENSES = {"Salesman 1": ("Travel Expenses", 120), "Salesman 2": ("Telephone Ex
 
 def run():
 	frappe.set_user("Administrator")
+	configure.fiscal_year()  # opening stock is dated 1 Jan
 	item_series()
 	items = make_items()
 	opening_stock(items)
