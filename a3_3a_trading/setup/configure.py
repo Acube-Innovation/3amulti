@@ -80,6 +80,7 @@ def run():
 
 def setup_wizard():
 	if frappe.is_setup_complete():
+		ensure_company()
 		return
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
 
@@ -104,6 +105,26 @@ def setup_wizard():
 	frappe.db.commit()
 	if not frappe.is_setup_complete():
 		frappe.throw(f"Setup wizard failed: {result}")
+
+
+def ensure_company():
+	"""Wizard already done (e.g. on Frappe Cloud) with another company: add 3A's own."""
+	abbr = frappe.db.get_value("Company", COMPANY, "abbr")
+	if abbr and abbr != ABBR:
+		frappe.throw(f"Company {COMPANY} exists with abbreviation {abbr}; 3A setup expects {ABBR}.")
+	if not abbr:
+		# Insert also creates the chart of accounts, default warehouses (incl. Goods In Transit) and Main cost centre.
+		frappe.get_doc(
+			{
+				"doctype": "Company",
+				"company_name": COMPANY,
+				"abbr": ABBR,
+				"country": "Saudi Arabia",
+				"default_currency": "SAR",
+				"create_chart_of_accounts_based_on": "Standard Template",
+				"chart_of_accounts": "Standard",
+			}
+		).insert()
 
 
 def stock_settings():
