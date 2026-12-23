@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>3A Multicompany: Warehouse, Sales and Costing ERPNext Solution Overview</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14213d;--mut:#55607a;--line:#d5dbe6;--soft:#f3f5f9;--dam:#0b6e69;--damS:#e0f1ef;--jed:#b4500f;--jedS:#fcebdf;--riy:#4b3fa7;--riyS:#eae8f8}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Noto Sans","Open Sans",Ubuntu,"Liberation Sans",Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.42;background:#fff}
+a{color:inherit;text-decoration:none}
+.p{width:1280px;height:720px;position:relative;overflow:hidden;break-after:page;padding:92px 64px 0}
+.p:last-child{break-after:auto}
+nav{position:absolute;top:0;left:0;right:0;height:48px;padding:0 64px;display:flex;gap:30px;align-items:center;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+nav a.on{color:var(--ink);font-weight:700;border-bottom:3px solid var(--ink);line-height:45px;height:48px}
+nav .r{margin-left:auto}
+h2{font-size:30px;line-height:1.2;letter-spacing:-.3px;text-wrap:balance}
+.lead{color:var(--mut);font-size:18px;margin-top:8px;max-width:1040px}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;font-size:14px;color:var(--mut);display:flex;justify-content:space-between}
+.foot a,.lnk{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:6px 12px 6px 0;border-bottom:2px solid var(--ink)}
+td{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:14px;padding:1px 9px;border-radius:4px;background:var(--soft);white-space:nowrap}
+.tag.add{background:var(--ink);color:#fff}
+.dia{position:relative;margin-top:24px}
+.dia svg{position:absolute;left:0;top:0;overflow:visible}
+.b{position:absolute;border:1.5px solid var(--line);border-radius:6px;background:#fff;padding:10px 13px;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.b b{font-size:16.5px;display:block}
+.D{border-color:var(--dam);background:var(--damS)}.J{border-color:var(--jed);background:var(--jedS)}.R{border-color:var(--riy);background:var(--riyS)}.K{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lab{position:absolute;font-size:14px;color:var(--mut)}
+.lane{position:absolute;left:0;width:1152px;border-top:1px solid var(--line)}
+.lane span{position:absolute;left:0;top:12px;width:130px;font-weight:700;font-size:15px;line-height:1.3}
+.cols{display:grid;gap:40px;margin-top:26px}
+h3{font-size:19px;margin-bottom:8px}
+ul{padding-left:19px}li{margin:6px 0}
+.cD{color:var(--dam)}.cJ{color:var(--jed)}.cR{color:var(--riy)}
+.cover{background:var(--ink);color:#fff;padding:0}
+.tight td{padding:6px 12px 6px 0}
+</style></head><body>
+
+<section class="p cover" id="cover">
+ <div style="position:absolute;left:64px;top:150px;width:640px">
+  <h1 style="font-size:54px;line-height:1.1;letter-spacing:-1px">One ERP for Jeddah, Dammam and Riyadh</h1>
+  <p style="font-size:21px;margin-top:22px;color:#cbd3e4">How ERPNext will run 3A Multicompany’s warehouses, salesmen and stock costs</p>
+  <p style="margin-top:44px;font-size:17px"><a href="#overview" style="background:#fff;color:var(--ink);padding:12px 22px;border-radius:5px;font-weight:700">Start with your requirements</a></p>
+ </div>
+ <div style="position:absolute;left:64px;bottom:44px;font-size:16px;color:#cbd3e4">Prepared by Acube for 3A Multicompany, updated 23 December 2026<br>Based on the meeting of 17 December 2026 and your review points</div>
+ <svg style="position:absolute;right:50px;top:130px" width="440" height="440" viewBox="0 0 440 440" fill="none" font-family="inherit">
+  <path d="M300 130 L95 250 M300 130 L215 365" stroke="#8fa0c4" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <circle cx="300" cy="130" r="72" fill="#12908a"/><circle cx="95" cy="250" r="54" fill="#d56a22"/><circle cx="215" cy="365" r="54" fill="#7467d8"/>
+  <g fill="#fff" text-anchor="middle" font-size="19" font-weight="700"><text x="300" y="128">Dammam</text><text x="95" y="256">Jeddah</text><text x="215" y="371">Riyadh</text></g>
+  <text x="300" y="150" fill="#fff" text-anchor="middle" font-size="14">main warehouse</text>
+ </svg>
+</section>
+
+<section class="p" id="overview" data-s="Overview">
+ <h2>All your points fit in standard ERPNext, with a few small additions</h2>
+ <table class="tight" style="margin-top:12px;font-size:15px"><tr><th style="width:25%">What you asked for</th><th>How the system handles it</th><th style="width:140px">Type</th><th style="width:80px">See</th></tr>
+ <tr><td>1. Item code</td><td>Given by the system from its standard series</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#items">Page 4</a></td></tr>
+ <tr><td>2. Item name</td><td>A running series under a prefix you choose, for example AW-0001</td><td><span class="tag add">Small addition</span></td><td><a class="lnk" href="#items">Page 4</a></td></tr>
+ <tr><td>3. Warehouses</td><td>Jeddah, Dammam and Riyadh, with Dammam as the default</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#structure">Page 3</a></td></tr>
+ <tr><td>4. Cost centre for sales</td><td>One main cost centre, so every total is for all of Saudi Arabia</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#structure">Page 3</a></td></tr>
+ <tr><td>5. Employee expenses</td><td>One cost centre per employee, used for that person’s expenses</td><td><span class="tag add">1 field</span></td><td><a class="lnk" href="#structure">Page 3</a></td></tr>
+ <tr><td>6. Salesman’s customers</td><td>Each salesman sees only the customers assigned to him, and their documents</td><td><span class="tag add">1 small rule</span></td><td><a class="lnk" href="#access">Page 5</a></td></tr>
+ <tr><td>7. Salesman’s rights</td><td>Creates quotations and sales orders, views invoices and returns, no accounts access</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#access">Page 5</a></td></tr>
+ <tr><td>8. Stock visibility</td><td>Stock in every warehouse with selling price, never purchase price</td><td><span class="tag add">1 report</span></td><td><a class="lnk" href="#access">Page 5</a></td></tr>
+ <tr><td>9. Supply from another warehouse</td><td>Sales Order with Dammam as the source warehouse</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#flowB">Page 8</a></td></tr>
+ <tr><td>10. Cost from the source</td><td>Each warehouse keeps its own average cost, filled in automatically</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#cost">Page 11</a></td></tr>
+ <tr><td>11. Transport on transfers</td><td>Added to the item’s cost when the goods reach the target warehouse</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#cost">Page 11</a></td></tr>
+ <tr><td>12. Salesman GP and profit</td><td>Gross profit for every sales order and salesman, less his expenses</td><td><span class="tag add">1 report</span></td><td><a class="lnk" href="#gp">Page 12</a></td></tr>
+ <tr><td>13. Totals for Saudi Arabia</td><td>Reports total for the whole company</td><td><span class="tag">Standard</span></td><td><a class="lnk" href="#reports">Page 13</a></td></tr>
+ </table>
+</section>
+
+<section class="p" id="structure" data-s="Setup">
+ <h2>Stock sits in three warehouses, and all sales go to one cost centre</h2>
+ <p class="lead">Everything totals for Saudi Arabia. Employee cost centres hold expenses only.</p>
+ <div class="dia" id="d-structure" style="height:440px"></div>
+</section>
+
+<section class="p" id="items" data-s="Setup">
+ <h2>The system gives every item its code, and names follow the series you choose</h2>
+ <p class="lead">The same item record serves all warehouses. Only the stock quantity and average cost differ by warehouse.</p>
+ <div class="dia" id="d-items" style="height:118px"></div>
+ <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:26px">
+  <div><h3>Item code</h3><ul><li>Taken from the system’s standard series, for example STO-ITEM-2026-00001.</li><li>Nobody types it, and it never changes.</li><li>The full wording of the item goes in its description, and staff can search on it.</li></ul></div>
+  <div><h3>Item name from a series you choose</h3><ul><li>On each item, pick a prefix such as AW. The system gives the next number: AW-0001, AW-0002 and so on.</li><li>Each prefix keeps its own count.</li><li>Prefixes sit in a small list that you can add to and edit. A change applies to new items, and existing names stay as they are.</li></ul>
+  <p style="margin-top:8px"><a class="lnk" href="#decide">We need your starting prefixes</a></p></div>
+ </div>
+</section>
+
+<section class="p" id="access" data-s="Setup">
+ <h2>Each salesman sees only his own customers, but every warehouse’s stock</h2>
+ <p class="lead">A customer is assigned to one or more salesmen when it is created. Two salesmen in the same warehouse see different customers.</p>
+ <table class="tight" style="margin-top:16px"><tr><th style="width:31%">Information</th><th style="width:24%">Salesman</th><th style="width:24%">Warehouse team</th><th>Accounts and head office</th></tr>
+ <tr><td>Customers</td><td><b>Assigned to him, view only</b></td><td>With orders to supply</td><td>All</td></tr>
+ <tr><td>Quotations and sales orders</td><td><b>His customers: view and create</b></td><td>Orders to supply: view</td><td>All</td></tr>
+ <tr><td>Sales invoices and sales returns</td><td><b>His customers: view only</b></td><td>No</td><td>All</td></tr>
+ <tr><td>Delivery notes and stock transfers</td><td>No</td><td>Create</td><td>All</td></tr>
+ <tr><td>Payments, journal entries, accounts reports</td><td>No</td><td>No</td><td>Yes</td></tr>
+ <tr><td>Stock quantity, all warehouses</td><td><b>View</b></td><td>Yes</td><td>Yes</td></tr>
+ <tr><td>Selling price</td><td><b>View</b></td><td>Yes</td><td>Yes</td></tr>
+ <tr><td>Purchase price, cost and gross profit</td><td><b>No</b></td><td><a class="lnk" href="#decide">No, to confirm</a></td><td>Yes</td></tr></table>
+ <p style="margin-top:16px">A salesman can correct his own draft before submitting it. After that he cannot change or cancel it, and nothing he creates posts to the accounts.</p>
+</section>
+
+<section class="p" id="choose" data-s="Order flows">
+ <h2>When a customer orders, the first question is where the stock is</h2>
+ <p class="lead">The examples use a Jeddah salesman. He sees stock in every warehouse before he chooses. Click a route to follow it.</p>
+ <div class="dia" id="d-choose" style="height:430px"></div>
+</section>
+
+<section class="p" id="flowA" data-s="Order flows">
+ <h2>Route A: Jeddah has the stock and completes the sale</h2>
+ <p class="lead">This is the everyday case.</p>
+ <div class="dia" id="d-A" style="height:150px;margin-top:50px"></div>
+ <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px">
+ <div><h3>Salesman</h3><p class="cJ"><b>Jeddah salesman</b></p><p>Sale and gross profit counted for him</p></div><div><h3>Stock leaves from</h3><p class="cJ"><b>Jeddah warehouse</b></p><p>At Jeddah’s average cost</p></div><div><h3>Income booked to</h3><p><b>Main cost centre</b></p><p>Part of the Saudi total</p></div><div><h3>Who enters what</h3><p><b>Salesman: the order</b></p><p>Warehouse team and accounts do the rest</p></div></div>
+ <div class="foot"><a href="#choose">Back to the three routes</a></div>
+</section>
+
+<section class="p" id="flowB" data-s="Order flows">
+ <h2>Route B: Dammam supplies the goods, and the Jeddah salesman delivers them</h2>
+ <p class="lead">The stock never enters the Jeddah warehouse. It leaves Dammam against the customer’s own order, and the income goes to the main cost centre.</p>
+ <div class="dia" id="d-B" style="height:426px;margin-top:20px"></div>
+ <div class="foot"><a href="#choose">Back to the three routes</a><a href="#tags">See what is recorded on this order</a></div>
+</section>
+
+<section class="p" id="tags" data-s="Order flows">
+ <h2>Five details on each order show who sold, who supplied, the cost and the profit</h2>
+ <p class="lead">Example for Route B: the Jeddah salesman sells 10 units at SAR 100 each, before VAT. Dammam’s average cost is SAR 80.</p>
+ <table class="tight" style="font-size:17px;margin-top:22px"><tr><th style="width:23%">Question</th><th style="width:20%">Recorded in</th><th style="width:24%">Route B value</th><th>What it gives you</th></tr>
+ <tr><td>Who sold it?</td><td>Sales Team</td><td><b class="cJ">Jeddah salesman</b></td><td>The sale and its profit count for him</td></tr>
+ <tr><td>Who supplied the stock?</td><td>Source Warehouse</td><td><b class="cD">Dammam</b></td><td>Dammam stock falls by 10 units</td></tr>
+ <tr><td>At what cost?</td><td>Valuation Rate</td><td><b class="cD">SAR 80, Dammam’s average</b></td><td>Filled in from the source warehouse</td></tr>
+ <tr><td>Where is income booked?</td><td>Cost Centre</td><td><b>Main</b></td><td>Part of the Saudi total</td></tr>
+ <tr><td>What profit did it make?</td><td>Gross Profit</td><td><b>SAR 200</b></td><td>Sales of 1,000 less cost of 800, seen by management only</td></tr></table>
+ <div style="margin-top:24px;max-width:1040px"><h3>Nothing to set by hand</h3><p>The cost fills in as soon as the salesman picks the source warehouse. The final cost is fixed when the goods are delivered, and the profit report uses that figure.</p></div>
+ <div class="foot"><a href="#flowB">Back to Route B</a><a href="#gp">See this order in the report</a></div>
+</section>
+
+<section class="p" id="flowC" data-s="Order flows">
+ <h2>Route C: Jeddah restocks from Dammam before selling</h2>
+ <p class="lead">Use this when Jeddah wants to hold the stock. The transport charge is added to the goods’ cost, so Jeddah’s average cost includes it.</p>
+ <div class="dia" id="d-C" style="height:330px;margin-top:34px"></div>
+ <p style="margin-top:8px">Once received, Jeddah sells the goods through <a class="lnk" href="#flowA">Route A</a>.</p>
+ <div class="foot"><a href="#choose">Back to the three routes</a><a href="#cost">See how the cost is worked out</a></div>
+</section>
+
+<section class="p" id="cost" data-s="Costing">
+ <h2>Each warehouse keeps its own average cost, and transport is added on arrival</h2>
+ <p class="lead">Example: 10 units are sent from Dammam to Jeddah, with a transport charge of SAR 50.</p>
+ <div class="cols" style="grid-template-columns:1fr 1fr;gap:56px;margin-top:20px">
+ <div><h3>Average cost at the source</h3>
+  <table class="tight" style="margin-top:4px"><tr><th></th><th class="n">Qty</th><th class="n">Value</th><th class="n" style="padding-right:0">Per unit</th></tr>
+  <tr><td>Dammam before</td><td class="n">100</td><td class="n">8,000</td><td class="n" style="padding-right:0">80</td></tr>
+  <tr><td>Sent to Jeddah</td><td class="n">− 10</td><td class="n">− 800</td><td class="n" style="padding-right:0">80</td></tr>
+  <tr><td><b>Dammam after</b></td><td class="n"><b>90</b></td><td class="n"><b>7,200</b></td><td class="n" style="padding-right:0"><b>80</b></td></tr></table>
+  <p style="margin-top:14px">Each receipt updates the warehouse’s average. Goods always leave at the current average, whether they go to a customer or to another warehouse.</p></div>
+ <div><h3>Transport added at the target</h3>
+  <table class="tight" style="margin-top:4px"><tr><th></th><th class="n">Qty</th><th class="n">Value</th><th class="n" style="padding-right:0">Per unit</th></tr>
+  <tr><td>Goods at Dammam’s cost</td><td class="n">10</td><td class="n">800</td><td class="n" style="padding-right:0">80</td></tr>
+  <tr><td>Transport charge</td><td class="n"></td><td class="n">50</td><td class="n" style="padding-right:0">5</td></tr>
+  <tr><td>Arriving in Jeddah</td><td class="n">10</td><td class="n">850</td><td class="n" style="padding-right:0">85</td></tr>
+  <tr><td>Jeddah already held</td><td class="n">20</td><td class="n">1,800</td><td class="n" style="padding-right:0">90</td></tr>
+  <tr><td><b>Jeddah after</b></td><td class="n"><b>30</b></td><td class="n"><b>2,650</b></td><td class="n" style="padding-right:0"><b>88.33</b></td></tr></table>
+  <p style="margin-top:14px">The charge is entered on the transfer and spread over its items by value. It becomes part of the stock value, not an expense.</p></div></div>
+ <div class="foot"><span>Amounts in SAR, for illustration.</span><a href="#flowC">Back to Route C</a></div>
+</section>
+
+<section class="p" id="gp" data-s="Reports">
+ <h2>One new report shows the gross profit of every sales order and every salesman</h2>
+ <p class="lead">Proposed layout with sample data. Cost is the actual average cost at delivery. Only management can open it.</p>
+ <table class="tight" style="margin-top:18px;font-size:16px"><tr><th>Sales Order</th><th>Salesman</th><th>Customer</th><th>Source</th><th class="n">Sales</th><th class="n">Cost</th><th class="n">Gross profit</th><th class="n" style="padding-right:0">GP %</th></tr>
+ <tr><td>Sales Order 1</td><td>Salesman 1</td><td>Customer A</td><td class="cJ">Jeddah</td><td class="n">1,000</td><td class="n">850</td><td class="n">150</td><td class="n" style="padding-right:0">15%</td></tr>
+ <tr><td>Sales Order 2</td><td>Salesman 1</td><td>Customer B</td><td class="cD">Dammam</td><td class="n">1,000</td><td class="n">800</td><td class="n">200</td><td class="n" style="padding-right:0">20%</td></tr>
+ <tr><td>Sales Order 3</td><td>Salesman 2</td><td>Customer C</td><td class="cR">Riyadh</td><td class="n">500</td><td class="n">400</td><td class="n">100</td><td class="n" style="padding-right:0">20%</td></tr>
+ <tr style="font-weight:700"><td>Total</td><td></td><td></td><td></td><td class="n">2,500</td><td class="n">2,050</td><td class="n">450</td><td class="n" style="padding-right:0">18%</td></tr></table>
+ <div class="cols" style="grid-template-columns:1.2fr 1fr;gap:56px;margin-top:24px">
+ <div><h3>By salesman</h3><table class="tight" style="margin-top:0;font-size:16px"><tr><th>Salesman</th><th class="n">Gross profit</th><th class="n">His expenses</th><th class="n" style="padding-right:0">Profit</th></tr>
+ <tr><td>Salesman 1</td><td class="n">350</td><td class="n">120</td><td class="n" style="padding-right:0">230</td></tr>
+ <tr><td>Salesman 2</td><td class="n">100</td><td class="n">60</td><td class="n" style="padding-right:0">40</td></tr>
+ <tr style="font-weight:700"><td>Total</td><td class="n">450</td><td class="n">180</td><td class="n" style="padding-right:0">270</td></tr></table></div>
+ <div><h3>How to read it</h3><p>Filter by salesman, warehouse, customer and date. Each line opens its order. Expenses come from the salesman’s own cost centre. When a customer has two salesmen, profit is split by the share set on the customer.</p></div></div>
+ <div class="foot"><span>Amounts in SAR before VAT, for illustration.</span><a href="#tags">Back to the order details</a></div>
+</section>
+
+<section class="p" id="reports" data-s="Reports">
+ <h2>Most questions are answered by reports already in the system</h2>
+ <table style="margin-top:22px"><tr><th style="width:36%">Your question</th><th style="width:30%">Report</th><th style="width:19%">View by</th><th>Who opens it</th></tr>
+ <tr><td>What did each salesman sell?</td><td>Sales Person-wise Transaction Summary</td><td>Salesman</td><td>Management</td></tr>
+ <tr><td>What gross profit did each salesman make?</td><td>Gross Profit</td><td>Sales Person</td><td>Management</td></tr>
+ <tr><td><b>What profit did each order and salesman make?</b></td><td><b>Salesman Profit</b> <span class="tag add" style="margin-left:6px">New</span></td><td>Order or salesman</td><td>Management</td></tr>
+ <tr><td><b>What is in stock, and at what selling price?</b></td><td><b>Stock and Selling Price</b> <span class="tag add" style="margin-left:6px">New</span></td><td>Item or warehouse</td><td><b>All salesmen</b></td></tr>
+ <tr><td>What is each warehouse’s stock worth?</td><td>Stock Balance</td><td>Warehouse</td><td>Management</td></tr>
+ <tr><td>What moved in and out, and when?</td><td>Stock Ledger</td><td>Warehouse</td><td>Management</td></tr>
+ <tr><td>What did each employee spend?</td><td>Profitability Analysis</td><td>Cost centre</td><td>Management</td></tr>
+ <tr><td>How did the company do in Saudi Arabia?</td><td>Profit and Loss Statement</td><td>Company</td><td>Management</td></tr></table>
+ <p style="margin-top:18px">Every report can be exported to Excel. Salesmen cannot open accounts or cost reports, and we test this with salesman logins before go-live.</p>
+</section>
+
+<section class="p" id="scope" data-s="Next steps">
+ <h2>We configure what exists and build only what is missing</h2>
+ <p class="lead">Fewer custom parts make the system easier to support and upgrade. The only new list is the one for item name prefixes.</p>
+ <div class="cols" style="grid-template-columns:1fr 1.2fr;gap:56px">
+ <div><h3>Configured from standard ERPNext</h3><ul style="font-size:16px"><li>Three warehouses, with Dammam as the default</li><li>One main cost centre, and one per employee</li><li>Item codes from the standard series</li><li>Salesmen grouped by warehouse and assigned to customers</li><li>Salesman role: quotations and orders only, no accounts</li><li>Purchase price, cost and profit hidden from salesmen</li><li>Moving average cost in each warehouse</li><li>Stock transfers with transport charges and goods in transit</li><li>Sales, stock and accounting reports</li></ul></div>
+ <div><h3>Added for 3A Multicompany</h3><table class="tight" style="margin-top:0;font-size:16px"><tr><th style="width:36%">Addition</th><th>Why it is needed</th></tr>
+ <tr><td><b>Item name series</b></td><td>A list of prefixes such as AW, and a rule that gives the next number</td></tr>
+ <tr><td><b>Salesman access rule</b></td><td>Limits customers, quotations, orders, invoices and returns to the assigned salesmen</td></tr>
+ <tr><td><b>Cost Centre</b> field on Employee</td><td>Links each person to his expense cost centre, so his expenses reach the profit report</td></tr>
+ <tr><td><b>Stock and Selling Price</b> report</td><td>Shows salesmen every warehouse’s stock with selling price and no cost</td></tr>
+ <tr><td><b>Salesman Profit</b> report</td><td>Gross profit per order and per salesman, less his expenses</td></tr></table></div></div>
+</section>
+
+<section class="p" id="decide" data-s="Next steps">
+ <h2>Seven points for 3A to confirm before we configure</h2>
+ <table class="tight" style="margin-top:16px;font-size:16px"><tr><th style="width:50%">Question</th><th>What this document assumes</th></tr>
+ <tr><td>1. Do all three warehouses trade under one legal company and VAT registration?</td><td>Yes. Separate companies would need invoices between them.</td></tr>
+ <tr><td>2. Is Dammam the main warehouse as well as the default warehouse?</td><td>Yes</td></tr>
+ <tr><td>3. Which item name prefixes do you need to start with, and how many digits?</td><td>AW, with four digits (AW-0001). More can be added later.</td></tr>
+ <tr><td>4. May a salesman correct his own draft quotation or order before submitting it?</td><td>Yes. After submitting, only head office can change or cancel it.</td></tr>
+ <tr><td>5. When a customer has two salesmen, do both see it, and how is profit shared?</td><td>Both see it. Profit is split by the share set on the customer.</td></tr>
+ <tr><td>6. Who, apart from head office, may see purchase price, cost and gross profit?</td><td>Nobody. Salesmen never see them, including on their own orders.</td></tr>
+ <tr><td>7. Which expenses go to an employee’s own cost centre?</td><td>Costs for that person, such as fuel, phone and travel. Everything else goes to the main cost centre.</td></tr></table>
+</section>
+
+<section class="p" id="next" data-s="Next steps">
+ <h2>Your data and answers let us start the configuration</h2>
+ <div class="dia" id="d-next" style="height:112px;margin-top:30px"></div>
+ <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:60px;margin-top:30px">
+ <div><h3>What we need from 3A Multicompany</h3><table class="tight" style="margin-top:0;font-size:16px"><tr><th style="width:34%">List</th><th>Please include</th></tr>
+ <tr><td>Item groups and categories</td><td>Which groups belong to which category</td></tr><tr><td>Items</td><td>Group, unit of measure, <b>name prefix</b>, full description</td></tr><tr><td>Suppliers</td><td>Name, VAT number, contact details</td></tr><tr><td>Customers</td><td>Name, VAT number, contact details, <b>assigned salesman</b></td></tr><tr><td>Warehouses</td><td>Confirmation of the three warehouses</td></tr><tr><td>Users, salesmen and employees</td><td>Name, email, role, <b>warehouse</b></td></tr></table></div>
+ <div><h3>What Acube will do</h3><ul><li>Configure the warehouses, access and additions described here</li><li>Import your lists and check them with you</li><li>Test salesman logins, and walk through Routes A, B and C with your team before go-live</li></ul>
+ <p style="margin-top:22px"><a class="lnk" href="#decide">Review the seven points to confirm</a></p></div></div>
+</section>
+
+<script>
+const S={Overview:'overview',Setup:'structure','Order flows':'choose',Costing:'cost',Reports:'gp','Next steps':'scope'};
+document.querySelectorAll('.p[data-s]').forEach((p,i)=>{
+  p.insertAdjacentHTML('afterbegin','<nav>'+Object.entries(S).map(([k,v])=>`<a href="#${v}" class="${k===p.dataset.s?'on':''}">${k}</a>`).join('')+`<span class="r">${i+2}</span></nav>`);
+});
+// boxes: [x,y,w,h,html,class,href]; arrows: [points,label,lx,ly]; lanes: [y,h,label,class]
+function draw(id,{b=[],a=[],l=[]}){
+  const m='m'+id,el=document.getElementById(id);
+  el.innerHTML=l.map(([y,h,t,c])=>`<div class="lane" style="top:${y}px;height:${h}px"><span class="${c}">${t}</span></div>`).join('')
+  +`<svg width="1152" height="${el.style.height.replace('px','')}"><defs><marker id="${m}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55607a"/></marker></defs>`
+  +a.map(([p])=>`<polyline points="${p}" fill="none" stroke="#55607a" stroke-width="1.8" marker-end="url(#${m})"/>`).join('')+'</svg>'
+  +b.map(([x,y,w,h,t,c='',u])=>`<${u?`a href="${u}"`:'div'} class="b ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}</${u?'a':'div'}>`).join('')
+  +a.filter(q=>q[1]).map(([,t,x,y])=>`<div class="lab" style="left:${x}px;top:${y}px">${t}</div>`).join('');
+}
+const wh=(x,c,n,s)=>[x,170,230,240,`<b style="font-size:20px;margin-bottom:8px">${n}</b><span style="line-height:1.9;font-size:15.5px">${s?'Main and default warehouse':'Warehouse'}<br>Salesmen: <strong>${n} team</strong><br>Average cost: <strong>its own</strong><br>Stock seen by: <strong>all salesmen</strong></span>`,c];
+draw('d-structure',{b:[[401,0,350,72,'<b>3A Multicompany, Saudi Arabia</b>One company, one set of books','K'],wh(0,'J','Jeddah'),wh(245,'D','Dammam',1),wh(490,'R','Riyadh'),
+ [780,170,372,96,'<b>Main cost centre</b>All sales, cost of goods and company-wide costs','K'],
+ [780,286,372,124,'<b>Employee cost centres</b>One per employee, for that person’s expenses such as fuel, phone and travel. Salesman 1, Salesman 2, other staff']],
+ a:[['576,72 576,100'],['576,100 360,100 360,128'],['576,100 966,100 966,128']]});
+document.getElementById('d-structure').insertAdjacentHTML('beforeend','<div class="lab" style="left:0;top:138px;font-weight:700;color:var(--ink)">Warehouses: where the stock is</div><div class="lab" style="left:780px;top:138px;font-weight:700;color:var(--ink)">Cost centres: where money is booked</div>');
+const row=(bs,y,w,h,g)=>({b:bs.map(([t,c],i)=>[i*(w+g),y,w,h,t,c]),a:bs.slice(1).map((_,i)=>[`${i*(w+g)+w},${y+h/2} ${(i+1)*(w+g)-2},${y+h/2}`])});
+draw('d-items',row([['<b>3A sends the list</b>Group, unit, prefix, description'],['<b>Acube checks it</b>Duplicates, missing groups'],['<b>Data Import</b>Loads the spreadsheet'],['<b>Code and name given</b>STO-ITEM-2026-00001, AW-0001'],['<b>Ready to sell</b>From all three warehouses','K']],8,200,100,38));
+draw('d-choose',{b:[[0,165,210,100,'<b>Customer orders</b>Sales Order by the Jeddah salesman','J'],[290,150,240,130,'<b>Is the stock in Jeddah?</b>The salesman sees stock in every warehouse','K'],
+ [720,0,432,112,'<b class="cJ">Route A: sell from Jeddah</b>Jeddah supplies and delivers. Open page 7.','J','#flowA'],
+ [720,158,432,112,'<b class="cD">Route B: Dammam supplies the customer</b>At Dammam’s average cost, and the Jeddah salesman delivers. Open page 8.','D','#flowB'],
+ [720,316,432,112,'<b>Route C: restock Jeddah first</b>Stock moves to Jeddah, with transport added to its cost. Open page 10.','','#flowC']],
+ a:[['210,215 288,215'],['530,215 600,215 600,56 718,56','Yes',612,30],['530,215 718,215','No, needed now',606,190],['600,215 600,372 718,372','No, can wait',612,346]]});
+draw('d-A',row([['<b>Sales Order</b>Salesman, source: Jeddah','J'],['<b>Delivery Note</b>Warehouse team, Jeddah stock reduced','J'],['<b>Sales Invoice</b>Accounts, main cost centre'],['<b>Payment Entry</b>Accounts, customer pays']],20,255,104,44));
+draw('d-B',{l:[[0,142,'Jeddah salesman','cJ'],[142,142,'Dammam warehouse','cD'],[284,142,'Accounts','']],
+ b:[[140,22,225,98,'<b>1. Sales Order</b>Jeddah customer<br>Source: Dammam','J'],[640,22,225,98,'<b>4. Delivery</b>Jeddah salesman delivers to the customer','J'],
+ [140,164,225,98,'<b>2. Order received</b>Dammam team checks and packs','D'],[390,164,225,98,'<b>3. Delivery Note</b>Dammam stock reduced at its average cost','D'],
+ [640,306,225,98,'<b>5. Sales Invoice</b>Income to the main cost centre'],[900,306,235,98,'<b>6. Payment Entry</b>Customer pays']],
+ a:[['252,120 252,162'],['365,213 388,213'],['502,164 502,71 638,71','Goods leave<br>Dammam',510,78],['752,120 752,304'],['865,355 898,355']]});
+draw('d-C',{l:[[0,160,'Jeddah warehouse','cJ'],[160,160,'Dammam warehouse','cD']],
+ b:[[140,28,230,104,'<b>1. Material Request</b>Jeddah asks for a transfer','J'],[140,188,230,104,'<b>2. Request approved</b>Dammam reviews it','D'],[430,188,250,104,'<b>3. Stock Entry: send</b>Out at Dammam’s average cost, transport charge added','D'],[730,108,170,104,'<b>In transit</b>Goods on the road'],[922,28,230,104,'<b>4. Stock Entry: receive</b>Jeddah stock in at cost plus transport','J']],
+ a:[['255,132 255,186'],['370,240 428,240'],['680,240 815,240 815,214'],['815,108 815,80 920,80']]});
+draw('d-next',row([['<b>1. Confirm</b>Seven points answered'],['<b>2. Collect</b>3A sends the lists'],['<b>3. Configure</b>Setup and additions'],['<b>4. Import and test</b>With your team'],['<b>5. Go live</b>All three warehouses','K']],0,200,92,38));
+</script></body></html>

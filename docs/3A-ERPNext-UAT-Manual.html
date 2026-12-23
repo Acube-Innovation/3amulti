@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>3A Multicompany: ERPNext User Acceptance Test Manual</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14213d;--mut:#55607a;--line:#d5dbe6;--soft:#f3f5f9;--dam:#0b6e69;--damS:#e0f1ef;--jed:#b4500f;--jedS:#fcebdf;--riy:#4b3fa7;--riyS:#eae8f8;--ok:#1d7a3a}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Noto Sans","Open Sans",Ubuntu,"Liberation Sans",Arial,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.45;background:#fff}
+h1{font-size:26pt;line-height:1.15;letter-spacing:-.3px}
+h2{font-size:16pt;margin:0 0 4px;letter-spacing:-.2px;break-after:avoid}
+h3{font-size:12pt;margin:16px 0 4px;break-after:avoid}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+.sec{break-before:page}
+.sec>.lead{color:var(--mut);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin:8px 0 10px}
+th{text-align:left;font-size:9pt;color:var(--mut);font-weight:600;padding:4px 10px 4px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code,.k{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:9.3pt;background:var(--soft);padding:0 4px;border-radius:3px}
+.test{border:1px solid var(--line);border-radius:6px;padding:10px 14px 12px;margin:12px 0}
+.test .hd,.exp,.res{break-inside:avoid}.test .hd{break-after:avoid}
+.test .hd{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.test .id{background:var(--ink);color:#fff;font-weight:700;font-size:9pt;padding:1px 8px;border-radius:4px}
+.test .t{font-weight:700;font-size:11.5pt}
+.test .who{margin-left:auto;font-size:9pt;color:var(--mut);white-space:nowrap}
+ol{padding-left:20px}ol li{margin:3px 0}
+ul{padding-left:18px}ul li{margin:3px 0}
+.exp{background:var(--soft);border-left:3px solid var(--ok);padding:6px 10px;margin-top:8px}
+.exp b:first-child{color:var(--ok)}
+.res{display:flex;gap:18px;margin-top:8px;font-size:9.5pt;color:var(--mut)}
+.res span::before{content:"";display:inline-block;width:11px;height:11px;border:1.3px solid var(--mut);border-radius:2px;margin-right:5px;vertical-align:-1px}
+.res .note{flex:1;border-bottom:1px solid var(--line)}
+.res .note::before{display:none}
+figure{margin:8px 0 2px;break-inside:avoid}
+figure img{max-width:100%;max-height:92mm;margin:0 auto;border:1px solid var(--line);border-radius:4px;display:block}
+figcaption{font-size:8.8pt;color:var(--mut);margin-top:3px}
+.two figure img{max-height:none;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:#fff;margin:-16mm -15mm 0;padding:28mm 18mm 18mm}
+.cover .sub{font-size:13pt;color:#c9d1e3;margin-top:10px;max-width:150mm}
+.cover .meta{font-size:10pt;color:#c9d1e3}
+.chip{display:inline-block;font-size:9pt;padding:0 7px;border-radius:4px;background:var(--soft);white-space:nowrap}
+.cD{color:var(--dam);font-weight:600}.cJ{color:var(--jed);font-weight:600}.cR{color:var(--riy);font-weight:600}
+.note-box{border:1px solid var(--jed);background:var(--jedS);border-radius:6px;padding:8px 12px;margin:10px 0}
+</style></head><body>
+
+<section class="cover">
+ <div>
+  <div class="meta">3A Multicompany For Trading · ERPNext</div>
+  <h1 style="margin-top:14mm">User acceptance test manual</h1>
+  <div class="sub">Step-by-step checks your team can follow to confirm the system works as agreed in the solution overview of 23 December 2026: warehouses, salesman access, the three order routes, stock costs and the profit reports.</div>
+ </div>
+ <div class="meta">Prepared by Acube for 3A Multicompany · 23 December 2026<br>Read together with “One ERP for Jeddah, Dammam and Riyadh” (solution overview)</div>
+</section>
+
+<section class="sec">
+ <h2>How to use this manual</h2>
+ <p class="lead mut">Each test says who logs in, what to do and what you should see. Tick Pass or Fail and write a note if anything is different. Screenshots come from our own run of the same steps.</p>
+
+ <h3>Test logins</h3>
+ <p>Open the test site address Acube sends you. All logins use the password <code>Test@1234</code>. Use a private browser window per person, or log out between tests.</p>
+ <table>
+  <tr><th>Login (email)</th><th>Who it plays</th><th>What it may do</th></tr>
+  <tr><td><code>manager@3a.example.com</code></td><td>Head office and accounts</td><td>Everything: items, customers, invoices, payments, all reports, cost and profit</td></tr>
+  <tr><td><code>salesman1@3a.example.com</code></td><td>Salesman 1, <span class="cJ">Jeddah team</span></td><td>Customers A, B and D only. Quotations and sales orders</td></tr>
+  <tr><td><code>salesman2@3a.example.com</code></td><td>Salesman 2, <span class="cJ">Jeddah team</span></td><td>Customer C only</td></tr>
+  <tr><td><code>salesman3@3a.example.com</code></td><td>Salesman 3, <span class="cD">Dammam team</span></td><td>Customer D only (shared with Salesman 1, 50/50)</td></tr>
+  <tr><td><code>warehouse.dammam@3a.example.com</code></td><td><span class="cD">Dammam</span> warehouse team</td><td>Delivery notes, stock transfers</td></tr>
+  <tr><td><code>warehouse.jeddah@3a.example.com</code></td><td><span class="cJ">Jeddah</span> warehouse team</td><td>Delivery notes, stock requests, receiving transfers</td></tr>
+ </table>
+
+ <h3>Sample data already loaded</h3>
+ <table>
+  <tr><th>Item code</th><th>Item name</th><th class="n">Selling price</th><th class="n">Dammam</th><th class="n">Jeddah</th><th class="n">Riyadh</th></tr>
+  <tr><td>AW-0001</td><td>Window Frame 120x100 <span class="mut">(used in our sample run)</span></td><td class="n">100</td><td class="n">100 @ 80</td><td class="n">20 @ 90</td><td class="n">–</td></tr>
+  <tr><td><b>AW-0002</b></td><td>Window Frame 120x100 Bronze. <b>Use this item for your tests</b></td><td class="n">100</td><td class="n">100 @ 80</td><td class="n">20 @ 90</td><td class="n">–</td></tr>
+  <tr><td>AW-0003</td><td>Sliding Track 3m</td><td class="n">60</td><td class="n">200 @ 45</td><td class="n">–</td><td class="n">50 @ 48</td></tr>
+  <tr><td>TR-0001</td><td>Carton Box Large</td><td class="n">15</td><td class="n">500 @ 9</td><td class="n">100 @ 10</td><td class="n">100 @ 10</td></tr>
+  <tr><td>NP-0001</td><td>Carton Box Small</td><td class="n">8</td><td class="n">800 @ 4</td><td class="n">–</td><td class="n">200 @ 5</td></tr>
+ </table>
+ <p class="mut">Opening quantity @ average cost in SAR. AW-0002 starts exactly like AW-0001, so if you follow the tests in order your figures match the ones printed here. Amounts are before VAT; no VAT template is set up on the test site.</p>
+
+ <h3>Order of the tests</h3>
+ <table>
+  <tr><th>Part</th><th>Tests</th><th>Covers overview points</th></tr>
+  <tr><td>1. Setup</td><td>T1 – T5</td><td>1 – 5: item code series, warehouses, cost centres, employee expenses</td></tr>
+  <tr><td>2. Salesman access</td><td>T6 – T11</td><td>6 – 8: own customers only, rights, stock and selling price, no cost</td></tr>
+  <tr><td>3. Order routes</td><td>T12 – T14</td><td>9 – 11: Route B, Route C with transport, Route A</td></tr>
+  <tr><td>4. Expenses and reports</td><td>T15 – T18</td><td>5, 12, 13: employee expense, salesman profit, Saudi totals</td></tr>
+ </table>
+</section>
+
+<section class="sec">
+ <h2>Part 1. Setup</h2>
+ <p class="lead">Item codes from your series, one company, three warehouses with Dammam as default, one main cost centre and one cost centre per employee.</p>
+
+ <div class="test"><div class="hd"><span class="id">T1</span><span class="t">Item codes come from a series you choose</span><span class="who">Login: manager</span></div>
+  <ol>
+   <li>Search bar: type <b>Item Code Series</b> and open the list. You see <b>AW</b>, <b>TR</b> and <b>NP</b>, each with its <i>Next Item Code</i>.</li>
+   <li>Click <b>+ Add Item Code Series</b>, enter prefix <code>CX</code>, digits <code>4</code>, a description, and save.</li>
+   <li>Go to <b>Item › + Add Item</b>. Choose <b>CX</b> in <i>Item Code Series</i>, type an <b>Item Name</b>, set Item Group <i>Products</i>, unit <i>Nos</i>, and save. Do not type an item code: the field is filled by the system.</li>
+   <li>Create one more item with series <b>AW</b>.</li>
+  </ol>
+  <div class="two">
+   <figure><img src="manual/img/01-item-code-series.png"><figcaption>The list of series and the next free code of each.</figcaption></figure>
+   <figure><img src="manual/img/02-item-new.png"><figcaption>New item: choose the series first, then type the name.</figcaption></figure>
+  </div>
+  <figure><img src="manual/img/02b-item-saved.png"><figcaption>Saved: the item code AW-0004 is given by the system; the name is what you typed.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> the first item gets code <b>CX-0001</b>, the second <b>AW-0004</b>. The names are the ones you typed. The <i>Next Item Code</i> in the series list moves on to CX-0002 and AW-0005. Numbers always start at 0001.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T2</span><span class="t">Moving an item to another series, and reuse of the freed number</span><span class="who">Login: manager</span></div>
+  <ol>
+   <li>Open the item <b>AW-0004</b> you made in T1 and click <b>Change Code Series</b>. Choose <b>TR</b> and click <b>Change</b>.</li>
+   <li>Open <b>Item Code Series</b> again and look at AW and TR.</li>
+   <li>Create a new item in series <b>AW</b>.</li>
+  </ol>
+  <div class="two">
+   <figure><img src="manual/img/02c-change-series.png"><figcaption>Change Code Series: pick the new series.</figcaption></figure>
+   <figure><img src="manual/img/02d-item-moved.png"><figcaption>The item is now TR-0002 everywhere; its name is unchanged.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> the item becomes <b>TR-0002</b> (the next free TR number), with the same name, stock and history. AW-0004 is now free, so AW’s next code goes back to <b>AW-0004</b>, and the new AW item gets <b>AW-0004</b>, not AW-0006. The same happens when an item is deleted: the lowest free number is used first.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T3</span><span class="t">Three warehouses, Dammam is the default</span><span class="who">Login: manager</span></div>
+  <ol><li>Open <b>Warehouse</b> and switch to <i>Tree</i> view.</li><li>Open <b>Stock Settings</b> and look at <i>Default Warehouse</i> and <i>Valuation Method</i>.</li></ol>
+  <figure><img src="manual/img/04-warehouses.png"><figcaption>Warehouse tree.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> Dammam, Jeddah and Riyadh, plus <i>Goods In Transit</i> for stock on the road. Default warehouse is <b>Dammam - 3A</b>. Valuation method is <b>Moving Average</b>.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T4</span><span class="t">One main cost centre, one per employee</span><span class="who">Login: manager</span></div>
+  <ol><li>Open <b>Cost Center</b> in <i>Tree</i> view.</li><li>Open <b>Employee › Salesman 1</b>.</li></ol>
+  <div class="two">
+   <figure><img src="manual/img/05-cost-centres.png"><figcaption>Main cost centre and the Employees group.</figcaption></figure>
+   <figure><img src="manual/img/06-employee.png"><figcaption>Employee with his Expense Cost Center.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> all sales use <b>Main - 3A</b>. Under <i>Employees</i> there is one cost centre per person. The employee form has <b>Expense Cost Center</b> = <i>Salesman 1 - 3A</i>.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T5</span><span class="t">Customers are assigned to salesmen</span><span class="who">Login: manager</span></div>
+  <ol><li>Open <b>Customer › Customer D</b>, tab <b>Sales Team</b>.</li><li>Open <b>Sales Person</b> in Tree view.</li></ol>
+  <div class="two">
+   <figure><img src="manual/img/07-customer-sales-team.png"><figcaption>Customer D is shared by two salesmen, 50/50.</figcaption></figure>
+   <figure><img src="manual/img/08-sales-person-tree.png"><figcaption>Salesmen grouped by warehouse team.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> Customer D has Salesman 1 and Salesman 3 at 50% each. The tree shows Jeddah, Dammam and Riyadh teams. <b>To assign a new customer</b>, add the salesman in this Sales Team table when creating the customer.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Part 2. Salesman access</h2>
+ <p class="lead">Each salesman sees only his own customers and their documents, sees stock in every warehouse with selling price, and never sees cost.</p>
+
+ <div class="test"><div class="hd"><span class="id">T6</span><span class="t">Two salesmen in the same warehouse see different customers</span><span class="who">Login: salesman1, then salesman2</span></div>
+  <ol><li>As <b>salesman1</b>, open <b>Customer</b>.</li><li>Log out, log in as <b>salesman2</b>, open <b>Customer</b>.</li></ol>
+  <div class="two">
+   <figure><img src="manual/img/10-s1-customers.png"><figcaption>Salesman 1: Customers A, B, D.</figcaption></figure>
+   <figure><img src="manual/img/11-s2-customers.png"><figcaption>Salesman 2: Customer C only.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> salesman1 sees <b>A, B and D</b>; salesman2 sees <b>C</b> only, although both are in the Jeddah team. Neither can create or edit a customer.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T7</span><span class="t">A new order offers only his customers</span><span class="who">Login: salesman1</span></div>
+  <ol><li>Open <b>Sales Order › + Add Sales Order</b>.</li><li>Click <i>Customer</i> and type <code>Cust</code>.</li></ol>
+  <figure><img src="manual/img/12-s1-new-order-customer.png"><figcaption>Only Customers A, B and D are offered.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> Customer C does not appear. Typing its name gives no match.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T8</span><span class="t">He cannot open another salesman’s order</span><span class="who">Login: salesman1</span></div>
+  <ol><li>Open the <b>Sales Order</b> list: only orders of Customers A, B and D appear.</li><li>Paste the address of Salesman 2’s order in the browser, e.g. <code>…/app/sales-order/SAL-ORD-2026-00003</code>.</li></ol>
+  <figure><img src="manual/img/16-s1-other-order-denied.png" style="max-height:62mm;object-fit:cover;object-position:top"><figcaption>Opening Salesman 2’s order is refused.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> “Not permitted”. The same applies to quotations and sales invoices.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T9</span><span class="t">Invoices and returns: view only, own customers only</span><span class="who">Login: salesman1</span></div>
+  <ol><li>Open <b>Sales Invoice</b>.</li><li>Open one invoice and look for Edit, Cancel or New buttons.</li></ol>
+  <figure><img src="manual/img/17-s1-invoices.png"><figcaption>Salesman 1 sees invoices of his customers only.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> invoices of Customers A and B only (returns appear in the same list). There is no <i>+ Add</i>, no edit and no cancel.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T10</span><span class="t">No accounts access, no cost</span><span class="who">Login: salesman1, then manager</span></div>
+  <ol>
+   <li>As salesman1, paste <code>…/app/journal-entry</code>, then <code>…/app/payment-entry</code>, <code>…/app/query-report/General Ledger</code>, <code>…/app/query-report/Stock Balance</code>.</li>
+   <li>Open his order <b>SAL-ORD-2026-00002</b>, click the edit icon on item row 1 and scroll down past <i>Net Amount</i>.</li>
+   <li>Log in as manager and open the same row.</li>
+  </ol>
+  <div class="two">
+   <figure><img src="manual/img/14-s1-order-row-no-cost.png"><figcaption>Salesman: no Valuation Rate, no Gross Profit, no Cancel button.</figcaption></figure>
+   <figure><img src="manual/img/15-mgr-order-row-cost.png"><figcaption>Manager: Valuation Rate 80, Gross Profit 200.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> every accounts and stock-value page is “Not permitted”. The salesman’s row has no Valuation Rate or Gross Profit. The manager sees <b>Valuation Rate 80</b> and <b>Gross Profit 200</b>. The salesman also cannot open Item Price (it holds buying prices).</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T11</span><span class="t">Stock in every warehouse, with selling price</span><span class="who">Login: salesman1</span></div>
+  <ol><li>Search bar: <b>Stock and Selling Price</b>. Try the Warehouse, Item and <i>In Stock Only</i> filters.</li></ol>
+  <figure><img src="manual/img/19-s1-stock-price-report.png"><figcaption>Quantity per warehouse and selling price, nothing about cost.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> one row per item with selling price and quantity in Dammam, Jeddah and Riyadh. No purchase price, cost or value columns. salesman2 and salesman3 see the same stock.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Part 3. The three order routes</h2>
+ <p class="lead">Follow T12 → T13 → T14 in this order with item <b>AW-0002</b>, so your figures match. Each test shows our sample run with AW-0001, which gave the same numbers.</p>
+
+ <div class="test"><div class="hd"><span class="id">T12</span><span class="t">Route B: Dammam supplies a Jeddah salesman’s customer</span><span class="who">salesman1 → warehouse.dammam → manager</span></div>
+  <h3 style="margin-top:4px">salesman1: the order</h3>
+  <ol>
+   <li><b>Sales Order › + Add</b>. Customer <b>Customer B</b>, Delivery Date: any day this week.</li>
+   <li><i>Set Source Warehouse</i> = <b class="cD">Dammam - 3A</b>.</li>
+   <li>Item row: <b>AW-0002</b>, quantity <b>10</b>. Rate fills in as <b>100</b>.</li>
+   <li>Tab <i>More Info</i> › <i>Sales Team</i> shows <b>Salesman 1, 100%</b>, copied from the customer. Save, then <b>Submit</b>.</li>
+  </ol>
+  <figure><img src="manual/img/13-s1-order-route-b.png"><figcaption>Sample Route B order, as Salesman 1 sees it.</figcaption></figure>
+  <h3>warehouse.dammam: the delivery</h3>
+  <ol>
+   <li>Open <b>Sales Order</b> list, open the order, <b>Create › Delivery Note</b>. Warehouse is Dammam. Save and Submit.</li>
+   <li>The Jeddah salesman then takes the goods to the customer. Nothing else is entered.</li>
+  </ol>
+  <figure><img src="manual/img/21-dn-route-b.png"><figcaption>Delivery Note from Dammam for the Jeddah salesman’s customer.</figcaption></figure>
+  <h3>manager: invoice and payment</h3>
+  <ol><li>Open the delivery note, <b>Create › Sales Invoice</b>, Submit. Then <b>Create › Payment</b>, enter a reference, Submit.</li></ol>
+  <figure><img src="manual/img/23-invoice.png"><figcaption>Sales Invoice, income to Main - 3A.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> on the order (manager view) Valuation Rate is <b>80</b> (Dammam’s average) and Gross Profit <b>200</b>. Dammam stock of AW-0002 falls from 100 to <b>90</b>, still at 80. Jeddah stock does not change. The invoice books income to <b>Main - 3A</b>.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T13</span><span class="t">Route C: Jeddah restocks from Dammam, transport added to cost</span><span class="who">warehouse.jeddah → warehouse.dammam → warehouse.jeddah</span></div>
+  <h3 style="margin-top:4px">warehouse.jeddah: the request</h3>
+  <ol><li><b>Material Request › + Add</b>. Purpose <b>Material Transfer</b>, Set From Warehouse <b>Dammam - 3A</b>, Set Target Warehouse <b>Jeddah - 3A</b>, item <b>AW-0002</b>, quantity <b>10</b>, a required-by date. Save and Submit.</li></ol>
+  <figure><img src="manual/img/30-material-request.png"><figcaption>Jeddah asks Dammam for 10 units.</figcaption></figure>
+  <h3>warehouse.dammam: send</h3>
+  <ol><li>Open the request, <b>Create › Material Transfer (In Transit)</b>, In Transit Warehouse <b>Goods In Transit - 3A</b>. Save and Submit. Do not enter the transport here.</li></ol>
+  <figure><img src="manual/img/31-stock-entry-send.png"><figcaption>Goods leave Dammam at Dammam’s average cost (80) into transit.</figcaption></figure>
+  <h3>warehouse.jeddah: receive, with the transport charge</h3>
+  <ol>
+   <li>Open the sending Stock Entry and click <b>End Transit</b>. A new Stock Entry opens: from Goods In Transit to Jeddah.</li>
+   <li>Tab <b>Additional Costs</b>: Expense Account <b>Expenses Included In Valuation - 3A</b>, description <i>Transport Dammam to Jeddah</i>, amount <b>50</b>. Save and Submit.</li>
+  </ol>
+  <figure><img src="manual/img/32-stock-entry-receive.png"><figcaption>The SAR 50 transport is entered on the receiving entry.</figcaption></figure>
+  <div class="note-box"><b>Enter the transport charge once, on the receiving entry.</b> ERPNext copies additional costs from the sending entry to the receiving one, so entering it on both would count it twice. The transport supplier’s bill is then booked by accounts to the same <i>Expenses Included In Valuation</i> account.</div>
+  <div class="exp"><b>Expected:</b> Dammam AW-0002: <b>80 units at 80</b>. Jeddah AW-0002: 20 held at 90 + 10 arriving at (800 + 50) / 10 = 85 → <b>30 units at 88.33</b> (value 2,650). Check with <b>Stock Balance</b> filtered on the item (manager; it runs in the background, so click <i>Generate New Report</i> and refresh after a few seconds).</div>
+  <figure><img src="manual/img/34-stock-balance.png"><figcaption>Stock Balance after our full sample run (AW-0001): Dammam 80 units worth 6,400 (80 each); Jeddah 20 units worth 1,766.67 (88.33 each), after Route A delivered 10 of the 30.</figcaption></figure>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T14</span><span class="t">Route A: Jeddah sells from its own stock, starting from a quotation</span><span class="who">salesman1 → warehouse.jeddah → manager</span></div>
+  <ol>
+   <li><b>salesman1</b>: <b>Quotation › + Add</b>, Customer <b>Customer A</b>, item <b>AW-0002</b> qty <b>10</b>. Save and Submit.</li>
+   <li>On the quotation: <b>Create › Sales Order</b>. Set Source Warehouse <b class="cJ">Jeddah - 3A</b>, Delivery Date, Save and Submit.</li>
+   <li>Before submitting, change the quantity and save again: a draft can be corrected. After submitting there is no Cancel or Amend for the salesman.</li>
+   <li><b>warehouse.jeddah</b>: open the order, <b>Create › Delivery Note</b>, Submit.</li>
+   <li><b>manager</b>: Delivery Note › <b>Create › Sales Invoice</b>, Submit.</li>
+  </ol>
+  <div class="two">
+   <figure><img src="manual/img/20-s1-quotation.png"><figcaption>Quotation created by Salesman 1.</figcaption></figure>
+   <figure><img src="manual/img/22-dn-route-a.png"><figcaption>Delivery from Jeddah.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> the goods leave Jeddah at Jeddah’s average cost including transport, <b>88.33</b>: cost 883.33, gross profit <b>116.67</b> on sales of 1,000. Jeddah stock falls to 20.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Part 4. Employee expenses and reports</h2>
+ <p class="lead">Management only. Salesmen cannot open any of these.</p>
+
+ <div class="test"><div class="hd"><span class="id">T15</span><span class="t">An employee’s expense goes to his own cost centre</span><span class="who">Login: manager</span></div>
+  <ol>
+   <li><b>Journal Entry › + Add</b>. Row 1: Account <b>Travel Expenses - 3A</b>, Debit <b>100</b>, Cost Center <b>Salesman 1 - 3A</b>.</li>
+   <li>Row 2: Account <b>Cash - 3A</b>, Credit 100. Save and Submit. (A supplier bill, e.g. fuel or phone, works the same way: put the employee’s cost centre on the expense row.)</li>
+  </ol>
+  <figure><img src="manual/img/40-expense-journal.png"><figcaption>Sample expense: SAR 120 travel for Salesman 1 on his cost centre.</figcaption></figure>
+  <div class="exp"><b>Expected:</b> <b>Profitability Analysis</b> (based on Cost Center) shows the expense on <i>Salesman 1 - 3A</i>, and his expenses in the Salesman Profit report (T16) go up by 100.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T16</span><span class="t">Salesman Profit: gross profit per order and per salesman, less his expenses</span><span class="who">Login: manager</span></div>
+  <ol>
+   <li>Search bar: <b>Salesman Profit</b>. View = <i>Sales Order</i>.</li>
+   <li>Change View to <i>Salesman</i>. Try the Salesman, Source Warehouse and Customer filters.</li>
+   <li>Optional: as salesman1 create and submit an order for <b>Customer D</b>; it appears for Salesman 1 and Salesman 3 with half the sales and profit each.</li>
+  </ol>
+  <figure><img src="manual/img/41-salesman-profit-orders.png"><figcaption>Per order: who sold, where it was supplied from, cost at delivery and profit.</figcaption></figure>
+  <figure><img src="manual/img/42-salesman-profit-salesman.png"><figcaption>Per salesman: gross profit less the expenses on his own cost centre.</figcaption></figure>
+  <div class="exp"><b>Expected (sample run):</b>
+   <table style="margin:4px 0 0"><tr><th>Order</th><th>Salesman</th><th>Source</th><th class="n">Sales</th><th class="n">Cost</th><th class="n">Gross profit</th></tr>
+    <tr><td>Route A</td><td>Salesman 1</td><td class="cJ">Jeddah</td><td class="n">1,000</td><td class="n">883.33</td><td class="n">116.67</td></tr>
+    <tr><td>Route B</td><td>Salesman 1</td><td class="cD">Dammam</td><td class="n">1,000</td><td class="n">800.00</td><td class="n">200.00</td></tr>
+    <tr><td>Salesman 2 order</td><td>Salesman 2</td><td class="cR">Riyadh</td><td class="n">600</td><td class="n">480.00</td><td class="n">120.00</td></tr></table>
+   Salesman 1: gross profit 316.67 − expenses 120 = <b>196.67</b>. Salesman 2: 120 − 60 = <b>60</b>. Your own T12–T15 orders add Route B 200, Route A 116.67 and expenses 100 to Salesman 1. Cost is the actual average cost when the goods left; an order not yet delivered shows its expected cost.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T17</span><span class="t">Standard reports agree</span><span class="who">Login: manager</span></div>
+  <ol><li><b>Gross Profit</b> report, Group By <i>Sales Person</i>.</li><li><b>Stock Ledger</b> for the item: every movement in and out of each warehouse.</li></ol>
+  <div class="two">
+   <figure><img src="manual/img/43-gross-profit-sales-person.png"><figcaption>Standard Gross Profit by Sales Person (from invoices).</figcaption></figure>
+   <figure><img src="manual/img/33-stock-ledger.png"><figcaption>Stock Ledger: Dammam out, transit in and out, Jeddah in.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> Gross Profit by Sales Person shows the same profit per salesman as Salesman Profit once orders are invoiced. The Stock Ledger shows each movement in Routes A, B and C.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <div class="test"><div class="hd"><span class="id">T18</span><span class="t">Company totals for Saudi Arabia</span><span class="who">Login: manager</span></div>
+  <ol><li><b>Profit and Loss Statement</b> for the company, this year.</li><li><b>Profitability Analysis</b>, Based On <i>Cost Center</i>.</li></ol>
+  <div class="two">
+   <figure><img src="manual/img/45-profit-and-loss.png"><figcaption>Profit and Loss for the whole company.</figcaption></figure>
+   <figure><img src="manual/img/44-profitability-analysis.png"><figcaption>Income on Main, expenses per employee cost centre.</figcaption></figure>
+  </div>
+  <div class="exp"><b>Expected:</b> all sales and cost of goods appear once, for the whole company (Saudi Arabia). Income sits on <i>Main - 3A</i>; employee expenses on their own cost centres.</div>
+  <div class="res"><span>Pass</span><span>Fail</span><span class="note">Note:</span></div>
+ </div>
+
+ <h3>Sign-off</h3>
+ <table>
+  <tr><th style="width:40%">Tested by (3A)</th><th style="width:30%">Date</th><th>Signature</th></tr>
+  <tr><td style="height:16mm"></td><td></td><td></td></tr>
+ </table>
+ <p class="mut">Please send failed tests and notes to Acube. The seven points in the solution overview (page 15) are built as assumed there; tell us if any answer differs.</p>
+</section>
+</body></html>

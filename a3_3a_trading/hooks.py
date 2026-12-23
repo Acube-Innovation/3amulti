@@ -279,3 +279,18 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+doc_events = {
+	"Item": {
+		"before_insert": "a3_3a_trading.item_code.before_insert",
+		"after_insert": "a3_3a_trading.item_code.after_insert",
+		"after_delete": "a3_3a_trading.item_code.after_delete",
+	},
+}
+
+doctype_js = {"Item": "public/js/item.js"}
+
+_restricted = ["Customer", "Quotation", "Sales Order", "Sales Invoice"]
+permission_query_conditions = {dt: "a3_3a_trading.permissions.query_conditions" for dt in _restricted}
+has_permission = {dt: "a3_3a_trading.permissions.has_permission" for dt in _restricted}
