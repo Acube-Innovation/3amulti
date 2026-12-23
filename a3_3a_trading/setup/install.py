@@ -21,3 +21,11 @@ def after_migrate():
 def load_sample_data_if_enabled():
 	if frappe.conf.get("a3_load_sample_data"):
 		demo.run()  # idempotent: skips what already exists
+
+
+@frappe.whitelist()
+def load_sample_data():
+	"""UAT sites where site config can't be edited: run from the desk browser console as Administrator."""
+	frappe.only_for("System Manager")
+	demo.run()
+	return "3A sample data loaded"
