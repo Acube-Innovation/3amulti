@@ -1,7 +1,7 @@
-from a3_3a_trading.setup import configure, demo
+from a3_3a_trading.setup import configure
+from a3_3a_trading.setup.install import load_sample_data_if_enabled
 
 
 def execute():
-	# Sites where the app was installed fresh skip earlier patches; apply config here, plus UAT sample data.
 	configure.run()
-	demo.run()
+	load_sample_data_if_enabled()

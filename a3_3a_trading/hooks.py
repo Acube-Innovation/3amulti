@@ -294,3 +294,6 @@ doctype_js = {"Item": "public/js/item.js"}
 _restricted = ["Customer", "Quotation", "Sales Order", "Sales Invoice"]
 permission_query_conditions = {dt: "a3_3a_trading.permissions.query_conditions" for dt in _restricted}
 has_permission = {dt: "a3_3a_trading.permissions.has_permission" for dt in _restricted}
+
+after_install = "a3_3a_trading.setup.install.after_install"
+after_migrate = "a3_3a_trading.setup.install.after_migrate"
